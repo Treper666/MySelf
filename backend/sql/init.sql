@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS myself
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'myself'@'localhost' IDENTIFIED BY 'myself123';
+CREATE USER IF NOT EXISTS 'myself'@'127.0.0.1' IDENTIFIED BY 'myself123';
+
+GRANT ALL PRIVILEGES ON myself.* TO 'myself'@'localhost';
+GRANT ALL PRIVILEGES ON myself.* TO 'myself'@'127.0.0.1';
+
+FLUSH PRIVILEGES;

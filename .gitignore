@@ -3,6 +3,27 @@
 *.iml
 out/
 
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment
+.env
+.env.*
+!.env.example
+*.local
+
 # OS files
 .DS_Store
 Thumbs.db
+
+# Backend
+backend/target/
+backend/uploads/
+
+# Generated frontend assets for integrated jar
+backend/src/main/resources/static/
+
+# Logs
+*.log
