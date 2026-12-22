@@ -72,8 +72,12 @@ onBeforeUnmount(() => {
 
     <div class="intro-content">
       <p class="intro-eyebrow">WELCOME TO MY WORLD</p>
-      <div class="intro-monogram">{{ profile.initials }}</div>
-      <p class="intro-name">{{ profile.name }}</p>
+      <h1 class="intro-title">{{ profile.name }}</h1>
+      <p class="intro-role">
+        <span>{{ profile.role }}</span>
+        <span v-if="profile.focus" class="intro-role-dot" aria-hidden="true" />
+        <span v-if="profile.focus" class="intro-role-focus">{{ profile.focus }}</span>
+      </p>
       <div class="intro-bar">
         <span class="intro-bar-fill" :style="{ transform: `scaleX(${progress / 100})` }" />
       </div>
@@ -163,25 +167,47 @@ onBeforeUnmount(() => {
   animation: introFade 0.6s ease both;
 }
 
-.intro-monogram {
-  font-size: clamp(4.8rem, 15vw, 9.5rem);
+.intro-title {
+  margin: 0;
+  max-width: 90vw;
+  padding-left: 0.08em;
+  font-size: clamp(3.2rem, 10vw, 7rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-  background: linear-gradient(135deg, #f8fafc 5%, #67e8f9 48%, #818cf8 95%);
+  line-height: 1.06;
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: linear-gradient(135deg, #f8fafc 8%, #67e8f9 50%, #818cf8 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  overflow-wrap: anywhere;
   animation: introMark 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.intro-name {
-  margin: 1.1rem 0 0;
-  padding-left: 0.35em;
-  font-size: 0.95rem;
-  letter-spacing: 0.35em;
+.intro-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding-left: 0.08em;
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  letter-spacing: 0.16em;
   color: #cbd5e1;
   animation: introFade 0.7s 0.22s ease both;
+}
+
+.intro-role-dot {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 9999px;
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+}
+
+.intro-role-focus {
+  color: #67e8f9;
 }
 
 .intro-bar {

@@ -43,7 +43,7 @@ function handlePointerMove(event: PointerEvent) {
           <p class="hero-item hero-greeting" style="--d: 120ms">HELLO, I'M</p>
 
           <h1 class="hero-item hero-title" style="--d: 200ms">
-            {{ profile.name }}<span class="text-gradient">.</span>
+            <span class="hero-name">{{ profile.name }}</span><span class="text-gradient">.</span>
           </h1>
 
           <div class="hero-item hero-role" style="--d: 280ms">
@@ -226,13 +226,78 @@ function handlePointerMove(event: PointerEvent) {
   color: rgba(103, 232, 249, 0.8);
 }
 
+@property --hero-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .hero-title {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  align-items: baseline;
+  isolation: isolate;
   margin: 0;
   font-size: clamp(3.2rem, 9vw, 6rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
   color: #f8fafc;
+}
+
+.hero-name,
+.hero-title .text-gradient {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title::before,
+.hero-title::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-title::before {
+  inset: 0.02em -0.25em -0.06em -0.2em;
+  z-index: -1;
+  border-radius: 0.26em;
+  padding: 1px;
+  background:
+    conic-gradient(
+      from var(--hero-angle),
+      transparent 0deg 26deg,
+      rgba(34, 211, 238, 0.18) 48deg,
+      rgba(34, 211, 238, 1) 82deg,
+      rgba(129, 140, 248, 1) 112deg,
+      rgba(129, 140, 248, 0.16) 142deg,
+      transparent 172deg 360deg
+    ),
+    linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(129, 140, 248, 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.5));
+  opacity: 0.94;
+  animation: heroLightOrbit 5.2s linear infinite;
+}
+
+.hero-title::after {
+  inset: 0em -0.42em -0.12em -0.36em;
+  z-index: -2;
+  border-radius: 999px;
+  background: conic-gradient(
+    from var(--hero-angle),
+    transparent 0deg 35deg,
+    rgba(34, 211, 238, 0.64) 78deg,
+    rgba(129, 140, 248, 0.68) 118deg,
+    transparent 165deg 360deg
+  );
+  filter: blur(24px);
+  opacity: 0.68;
+  animation: heroLightOrbit 7.4s linear infinite reverse;
 }
 
 .hero-role {
@@ -538,6 +603,12 @@ function handlePointerMove(event: PointerEvent) {
   100% {
     opacity: 0;
     transform: scale(1.8);
+  }
+}
+
+@keyframes heroLightOrbit {
+  to {
+    --hero-angle: 360deg;
   }
 }
 
